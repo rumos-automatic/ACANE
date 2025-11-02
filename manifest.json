@@ -1,0 +1,29 @@
+{
+   "background": {
+      "service_worker": "background.js",
+      "type": "module"
+   },
+   "content_scripts": [ {
+      "css": [ "content.css" ],
+      "js": [ "content.js" ],
+      "matches": [ "\u003Call_urls>" ]
+   }, {
+      "js": [ "asin_variation_checker.js" ],
+      "matches": [ "*://*.amazon.co.jp/*", "*://*.amazon.com/*" ]
+   } ],
+   "description": "テキスト選択時にAmazon ASINに関連するURLボタンを表示。子ASIN取得機能とテーマ選択機能付き",
+   "differential_fingerprint": "1.0fef4caf76f0b55ef574427755a3d7f73ec382bf9a5bb641b43ca5376b5695df",
+   "host_permissions": [ "*://*.amazon.co.jp/*", "*://*.amazon.com/*", "*://*.keepa.com/*" ],
+   "icons": {
+      "128": "icon128.png",
+      "16": "icon16.png",
+      "48": "icon48.png"
+   },
+   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAtSRCMvtB9EcjruPiTfgtUgeXJcmxSxvWHqBIM8tI2tAVYaTcBFzkfU1xs3Ud5YiF1a8PTRE/B0m+4/w9tOzP/QMmFK+gXNu4cIwgC3x0w6RNKdFdkZxR+yYhm9okOfHSQ3lnSiBwSvZE3SadmtXCtOqGwdcr2VnS9Rar6b/bt5EfAt2yA9JpzMS21Ku4OflTOg7tbpkkhQk1aDijWE/1+yWp0BV8h5GVwPNtOeBPm3fJKZ78jCTKtAUAUGRZ8aHBrKoLUrH+C7RGikbEetPsBQ1jFJyPHRe0DVi4rwf0op5sLtA+HSwQp64AGLEmTKo3f6Z/oHR/mprv8R8xRv9edQIDAQAB",
+   "manifest_version": 3,
+   "name": "ACANE V2.5",
+   "options_page": "options.html",
+   "permissions": [ "storage", "clipboardWrite", "contextMenus" ],
+   "update_url": "https://clients2.google.com/service/update2/crx",
+   "version": "2.5.10"
+}

@@ -1,0 +1,2240 @@
+#asin-button-panel {
+    position: absolute;  /* fixedからabsoluteに変更 */
+    display: none;
+    flex-wrap: wrap;
+    gap: 8px;
+    max-width: 300px;
+    padding: 12px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    z-index: 2147483647;
+    animation: fadeIn 0.2s ease-in-out;
+  }
+  
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  .asin-button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+    margin: 0;
+  }
+  
+  .asin-button:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+  }
+  
+  .button-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .button-text {
+    font-weight: 500;
+  }
+  
+  .copy-notification {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    padding: 12px 24px;
+    background: #4caf50;
+    color: white;
+    border-radius: 8px;
+    font-size: 14px;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    z-index: 2147483647;
+  }
+  
+  .copy-notification.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  
+  .copy-notification.error {
+    background: #f44336;
+  }
+  
+  #asin-display {
+    transition: box-shadow 0.3s ease;
+  }
+  
+  #asin-display:hover {
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+  }
+  
+  #asin-display.dragging {
+  opacity: 0.8;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+/* ASIN表示ウィンドウのデフォルトスタイル */
+#asin-display {
+  padding: 16px;
+  background: rgba(255, 255, 255, 0.98);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  font-size: 14px;
+  backdrop-filter: blur(8px);
+}
+  
+  /* Added for ASIN history dropdown */
+  .asin-history-dropdown {
+    position: absolute;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    z-index: 2147483646;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+  }
+  
+  .asin-history-dropdown.show {
+    max-height: 300px;
+    padding: 8px 0;
+  }
+  
+  .asin-history-item {
+    padding: 8px 16px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+  }
+  
+  .asin-history-item:hover {
+    background: #f5f5f5;
+  }
+  
+  /* ========================
+     ASIN表示ウィンドウテーマスタイル
+     ======================== */
+  
+  /* Classicテーマ */
+  #asin-display.theme-classic {
+    background: rgba(255, 255, 255, 0.98) !important;
+    border: 1px solid rgba(0, 0, 0, 0.1) !important;
+    color: #333 !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08) !important;
+    backdrop-filter: none !important;
+  }
+  
+  #asin-display.theme-classic #asin-text {
+    color: #333 !important;
+  }
+  
+  #asin-display.theme-classic #child-asin-btn {
+    background-color: #4CAF50 !important;
+    color: white !important;
+    border: 1px solid #45a049 !important;
+  }
+  
+  /* Modernテーマ */
+  #asin-display.theme-modern {
+    background: linear-gradient(135deg, #667eea, #764ba2) !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    color: white !important;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3) !important;
+    backdrop-filter: none !important;
+  }
+  
+  #asin-display.theme-modern #asin-text {
+    color: white !important;
+  }
+  
+  #asin-display.theme-modern #child-asin-btn {
+    background: rgba(255, 255, 255, 0.2) !important;
+    color: white !important;
+    border: 1px solid rgba(255, 255, 255, 0.3) !important;
+    backdrop-filter: blur(10px);
+  }
+  
+  /* Darkテーマ（ダークモード） */
+  #asin-display.theme-dark {
+    background: rgba(30, 30, 30, 0.95) !important;
+    border: 1px solid #444 !important;
+    color: #e0e0e0 !important;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3) !important;
+    backdrop-filter: blur(10px) !important;
+  }
+  
+  #asin-display.theme-dark #asin-text {
+    color: #ffffff !important;
+  }
+  
+  #asin-display.theme-dark #child-asin-btn {
+    background-color: #404040 !important;
+    color: #e0e0e0 !important;
+    border: 1px solid #555 !important;
+  }
+  
+  /* Glassテーマ */
+  #asin-display.theme-glass {
+    background: rgba(255, 255, 255, 0.15) !important;
+    backdrop-filter: blur(20px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.3) !important;
+    color: #333 !important;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1) !important;
+  }
+  
+  #asin-display.theme-glass #asin-text {
+    color: #333 !important;
+    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8);
+  }
+  
+  #asin-display.theme-glass #child-asin-btn {
+    background: rgba(255, 255, 255, 0.2) !important;
+    color: #333 !important;
+    border: 1px solid rgba(255, 255, 255, 0.4) !important;
+    backdrop-filter: blur(10px);
+    text-shadow: 0 1px 1px rgba(255, 255, 255, 0.5);
+  }
+  
+  /* Neonテーマ */
+  #asin-display.theme-neon {
+    background: rgba(0, 20, 40, 0.9) !important;
+    border: 1px solid #00ffff !important;
+    color: #00ffff !important;
+    box-shadow: 0 0 10px rgba(0, 255, 255, 0.5), inset 0 0 10px rgba(0, 255, 255, 0.1) !important;
+    backdrop-filter: none !important;
+  }
+  
+  #asin-display.theme-neon #asin-text {
+    color: #00ffff !important;
+    text-shadow: 0 0 5px rgba(0, 255, 255, 0.8);
+  }
+  
+  #asin-display.theme-neon #child-asin-btn {
+    background: rgba(0, 255, 255, 0.1) !important;
+    color: #00ffff !important;
+    border: 1px solid #00ffff !important;
+  }
+  
+  /* Colorfulテーマ */
+  #asin-display.theme-colorful {
+    background: linear-gradient(135deg, #ff6b6b, #4ecdc4) !important;
+    border: 2px solid rgba(255, 255, 255, 0.3) !important;
+    color: white !important;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2) !important;
+    backdrop-filter: none !important;
+  }
+  
+  #asin-display.theme-colorful #asin-text {
+    color: white !important;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  }
+  
+  #asin-display.theme-colorful #child-asin-btn {
+    background: rgba(255, 255, 255, 0.2) !important;
+    color: white !important;
+    border: 1px solid rgba(255, 255, 255, 0.4) !important;
+  }
+  
+  /* ========================================
+     ASIN表示ウィンドウ新規テーマ
+     ======================================== */
+  
+  /* Materialテーマ */
+  #asin-display.theme-material {
+    background: rgba(255, 255, 255, 0.98) !important;
+    border: none !important;
+    color: #333 !important;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.12), 0 8px 16px rgba(0, 0, 0, 0.08) !important;
+    backdrop-filter: none !important;
+  }
+  
+  #asin-display.theme-material #asin-text {
+    color: #2196F3 !important;
+    font-weight: 600 !important;
+  }
+  
+  #asin-display.theme-material #child-asin-btn {
+    background-color: #2196F3 !important;
+    color: white !important;
+    border: none !important;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2) !important;
+  }
+  
+  /* Oceanテーマ */
+  #asin-display.theme-ocean {
+    background: linear-gradient(135deg, rgba(64, 224, 255, 0.1), rgba(70, 130, 180, 0.1)) !important;
+    border: 1px solid rgba(70, 130, 180, 0.3) !important;
+    color: #2E86AB !important;
+    box-shadow: 0 4px 20px rgba(70, 130, 180, 0.15) !important;
+    backdrop-filter: blur(10px) !important;
+  }
+  
+  #asin-display.theme-ocean #asin-text {
+    color: #40E0FF !important;
+    font-weight: 600 !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1) !important;
+  }
+  
+  #asin-display.theme-ocean #child-asin-btn {
+    background: linear-gradient(135deg, #40E0FF, #4682B4) !important;
+    color: white !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  }
+  
+  /* Natureテーマ */
+  #asin-display.theme-nature {
+    background: linear-gradient(135deg, rgba(76, 175, 80, 0.1), rgba(139, 195, 74, 0.1)) !important;
+    border: 1px solid rgba(76, 175, 80, 0.3) !important;
+    color: #2E7D32 !important;
+    box-shadow: 0 4px 16px rgba(76, 175, 80, 0.15) !important;
+    backdrop-filter: blur(8px) !important;
+  }
+  
+  #asin-display.theme-nature #asin-text {
+    color: #4CAF50 !important;
+    font-weight: 600 !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1) !important;
+  }
+  
+  #asin-display.theme-nature #child-asin-btn {
+    background: linear-gradient(135deg, #4CAF50, #8BC34A) !important;
+    color: white !important;
+    border: 1px solid rgba(255, 255, 255, 0.25) !important;
+  }
+  
+  /* Retroテーマ */
+  #asin-display.theme-retro {
+    background: linear-gradient(135deg, #FFA726, #FF7043) !important;
+    border: 2px solid #D84315 !important;
+    color: #3E2723 !important;
+    box-shadow: 
+      0 4px 8px rgba(0, 0, 0, 0.2),
+      inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
+    backdrop-filter: none !important;
+  }
+  
+  #asin-display.theme-retro #asin-text {
+    color: #BF360C !important;
+    font-weight: 700 !important;
+    text-shadow: 0 1px 1px rgba(255, 255, 255, 0.5) !important;
+    font-family: 'Arial Black', Arial, sans-serif !important;
+  }
+  
+  #asin-display.theme-retro #child-asin-btn {
+    background: linear-gradient(135deg, #FFB74D, #FF8A65) !important;
+    color: #3E2723 !important;
+    border: 1px solid #BF360C !important;
+    box-shadow: 
+      0 2px 4px rgba(0, 0, 0, 0.2),
+      inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;
+  }
+  
+  /* Sakuraテーマ（桜） */
+  #asin-display.theme-sakura {
+    background: linear-gradient(135deg, rgba(255, 228, 225, 0.95), rgba(255, 240, 245, 0.95)) !important;
+    border: 1px solid rgba(255, 192, 203, 0.5) !important;
+    color: #8B4B6B !important;
+    box-shadow: 
+      0 4px 20px rgba(255, 192, 203, 0.3),
+      0 1px 0 rgba(255, 255, 255, 0.8) inset !important;
+    backdrop-filter: blur(15px) !important;
+    border-radius: 16px !important;
+  }
+  
+  #asin-display.theme-sakura #asin-text {
+    color: #8B4B6B !important;
+    font-weight: 600 !important;
+    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8) !important;
+  }
+  
+  #asin-display.theme-sakura #child-asin-btn {
+    background: linear-gradient(135deg, rgba(255, 192, 203, 0.8), rgba(255, 182, 193, 0.8)) !important;
+    color: #8B4B6B !important;
+    border: 1px solid rgba(255, 192, 203, 0.6) !important;
+    text-shadow: 0 1px 1px rgba(255, 255, 255, 0.6) !important;
+    box-shadow: 0 2px 8px rgba(255, 192, 203, 0.3) !important;
+  }
+  
+  /* Rose Goldテーマ（ローズゴールド） */
+  #asin-display.theme-rosegold {
+    background: linear-gradient(135deg, rgba(232, 180, 184, 0.9), rgba(212, 165, 116, 0.9)) !important;
+    border: 1px solid rgba(212, 165, 116, 0.6) !important;
+    color: #8B4B6B !important;
+    box-shadow: 
+      0 4px 16px rgba(212, 165, 116, 0.4),
+      0 1px 0 rgba(255, 255, 255, 0.5) inset,
+      0 0 20px rgba(232, 180, 184, 0.2) !important;
+    backdrop-filter: blur(12px) !important;
+    border-radius: 14px !important;
+  }
+  
+  #asin-display.theme-rosegold #asin-text {
+    color: #8B4B6B !important;
+    font-weight: 600 !important;
+    text-shadow: 
+      0 1px 2px rgba(255, 255, 255, 0.7),
+      0 0 8px rgba(232, 180, 184, 0.5) !important;
+  }
+  
+  #asin-display.theme-rosegold #child-asin-btn {
+    background: linear-gradient(135deg, rgba(212, 165, 116, 0.9), rgba(244, 194, 161, 0.8)) !important;
+    color: #8B4B6B !important;
+    border: 1px solid rgba(212, 165, 116, 0.7) !important;
+    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.6) !important;
+    box-shadow: 
+      0 3px 10px rgba(212, 165, 116, 0.4),
+      0 1px 0 rgba(255, 255, 255, 0.4) inset !important;
+  }
+  
+  /* Materialテーマ */
+  #asin-display.theme-material {
+    background: rgba(255, 255, 255, 0.98) !important;
+    border: none !important;
+    color: #333 !important;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.12), 0 8px 16px rgba(0, 0, 0, 0.08) !important;
+    backdrop-filter: none !important;
+  }
+  
+  #asin-display.theme-material #asin-text {
+    color: #2196F3 !important;
+    font-weight: 600 !important;
+  }
+  
+  #asin-display.theme-material #child-asin-btn {
+    background-color: #2196F3 !important;
+    color: white !important;
+    border: none !important;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2) !important;
+  }
+  
+  /* Oceanテーマ */
+  #asin-display.theme-ocean {
+    background: linear-gradient(135deg, rgba(64, 224, 255, 0.1), rgba(70, 130, 180, 0.1)) !important;
+    border: 1px solid rgba(70, 130, 180, 0.3) !important;
+    color: #2E86AB !important;
+    box-shadow: 0 4px 20px rgba(70, 130, 180, 0.15) !important;
+    backdrop-filter: blur(10px) !important;
+  }
+  
+  #asin-display.theme-ocean #asin-text {
+    color: #40E0FF !important;
+    font-weight: 600 !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1) !important;
+  }
+  
+  #asin-display.theme-ocean #child-asin-btn {
+    background: linear-gradient(135deg, #40E0FF, #4682B4) !important;
+    color: white !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  }
+  
+  /* Natureテーマ */
+  #asin-display.theme-nature {
+    background: linear-gradient(135deg, rgba(76, 175, 80, 0.1), rgba(139, 195, 74, 0.1)) !important;
+    border: 1px solid rgba(76, 175, 80, 0.3) !important;
+    color: #2E7D32 !important;
+    box-shadow: 0 4px 16px rgba(76, 175, 80, 0.15) !important;
+    backdrop-filter: blur(8px) !important;
+  }
+  
+  #asin-display.theme-nature #asin-text {
+    color: #4CAF50 !important;
+    font-weight: 600 !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1) !important;
+  }
+  
+  #asin-display.theme-nature #child-asin-btn {
+    background: linear-gradient(135deg, #4CAF50, #8BC34A) !important;
+    color: white !important;
+    border: 1px solid rgba(255, 255, 255, 0.25) !important;
+  }
+  
+  /* Retroテーマ */
+  #asin-display.theme-retro {
+    background: linear-gradient(135deg, #FFA726, #FF7043) !important;
+    border: 2px solid #D84315 !important;
+    color: #3E2723 !important;
+    box-shadow: 
+      0 4px 8px rgba(0, 0, 0, 0.2),
+      inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
+    backdrop-filter: none !important;
+  }
+  
+  #asin-display.theme-retro #asin-text {
+    color: #BF360C !important;
+    font-weight: 700 !important;
+    text-shadow: 0 1px 1px rgba(255, 255, 255, 0.5) !important;
+    font-family: 'Arial Black', Arial, sans-serif !important;
+  }
+  
+  #asin-display.theme-retro #child-asin-btn {
+    background: linear-gradient(135deg, #FFB74D, #FF8A65) !important;
+    color: #3E2723 !important;
+    border: 1px solid #BF360C !important;
+    box-shadow: 
+      0 2px 4px rgba(0, 0, 0, 0.2),
+      inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;
+  }
+  
+  /* ========================
+     子ASINダイアログテーマスタイル
+     ======================== */
+  
+  /* Classicテーマ */
+  .child-asin-dialog.theme-classic {
+    background: #ffffff !important;
+    border: 1px solid rgba(0, 0, 0, 0.1) !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08) !important;
+  }
+  
+  .child-asin-dialog.theme-classic h3 {
+    color: #333 !important;
+    border-bottom-color: #eee !important;
+  }
+  
+  .child-asin-dialog.theme-classic table {
+    background: white !important;
+    border-radius: 8px !important;
+    border: 1px solid #e9ecef !important;
+  }
+  
+  .child-asin-dialog.theme-classic th {
+    background: #f8f9fa !important;
+    color: #333 !important;
+    border-bottom-color: #ddd !important;
+  }
+  
+  .child-asin-dialog.theme-classic td {
+    color: #333 !important;
+    border-bottom-color: #ddd !important;
+  }
+  
+  .child-asin-dialog.theme-classic tbody tr:nth-child(even) {
+    background: #f9f9f9 !important;
+  }
+  
+  .child-asin-dialog.theme-classic tbody tr:nth-child(odd) {
+    background: white !important;
+  }
+  
+  .child-asin-dialog.theme-classic button {
+    background: #f0f0f0 !important;
+    color: #333 !important;
+    border-color: #ddd !important;
+  }
+  
+  /* Modernテーマ */
+  .child-asin-dialog.theme-modern {
+    background: linear-gradient(135deg, #667eea, #764ba2) !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3) !important;
+  }
+  
+  .child-asin-dialog.theme-modern h3 {
+    color: white !important;
+    border-bottom-color: rgba(255, 255, 255, 0.2) !important;
+  }
+  
+  .child-asin-dialog.theme-modern table {
+    background: rgba(255, 255, 255, 0.1) !important;
+    border-radius: 8px !important;
+  }
+  
+  .child-asin-dialog.theme-modern th {
+    background: rgba(255, 255, 255, 0.2) !important;
+    color: white !important;
+    border-bottom-color: rgba(255, 255, 255, 0.3) !important;
+  }
+  
+  .child-asin-dialog.theme-modern td {
+    color: white !important;
+    border-bottom-color: rgba(255, 255, 255, 0.1) !important;
+  }
+  
+  .child-asin-dialog.theme-modern tbody tr:nth-child(even) {
+    background: rgba(255, 255, 255, 0.05) !important;
+  }
+  
+  .child-asin-dialog.theme-modern tbody tr:nth-child(odd) {
+    background: rgba(255, 255, 255, 0.02) !important;
+  }
+  
+  .child-asin-dialog.theme-modern button {
+    background: rgba(255, 255, 255, 0.2) !important;
+    color: white !important;
+    border-color: rgba(255, 255, 255, 0.3) !important;
+  }
+  
+  /* Darkテーマ（ダークモード） */
+  .child-asin-dialog.theme-dark {
+    background: rgba(30, 30, 30, 0.95) !important;
+    border: 1px solid #444 !important;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3) !important;
+  }
+  
+  .child-asin-dialog.theme-dark h3 {
+    color: #ffffff !important;
+    border-bottom-color: #555 !important;
+  }
+  
+  .child-asin-dialog.theme-dark table {
+    background: rgba(40, 40, 40, 0.8) !important;
+    border-radius: 8px !important;
+    border: 1px solid #555 !important;
+  }
+  
+  .child-asin-dialog.theme-dark th {
+    background: rgba(60, 60, 60, 0.9) !important;
+    color: #e0e0e0 !important;
+    border-bottom-color: #666 !important;
+  }
+  
+  .child-asin-dialog.theme-dark td {
+    color: #e0e0e0 !important;
+    border-bottom-color: #555 !important;
+  }
+  
+  .child-asin-dialog.theme-dark tbody tr:nth-child(even) {
+    background: rgba(50, 50, 50, 0.5) !important;
+  }
+  
+  .child-asin-dialog.theme-dark tbody tr:nth-child(odd) {
+    background: rgba(40, 40, 40, 0.3) !important;
+  }
+  
+  .child-asin-dialog.theme-dark button {
+    background: #404040 !important;
+    color: #e0e0e0 !important;
+    border-color: #555 !important;
+  }
+  
+  /* Glassテーマ */
+  .child-asin-dialog.theme-glass {
+    background: rgba(255, 255, 255, 0.15) !important;
+    backdrop-filter: blur(20px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.3) !important;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1) !important;
+  }
+  
+  .child-asin-dialog.theme-glass h3 {
+    color: #333 !important;
+    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8);
+    border-bottom-color: rgba(0, 0, 0, 0.2) !important;
+  }
+  
+  .child-asin-dialog.theme-glass table {
+    background: rgba(255, 255, 255, 0.1) !important;
+    border-radius: 8px !important;
+    backdrop-filter: blur(10px) !important;
+    border: 1px solid rgba(0, 0, 0, 0.1) !important;
+  }
+  
+  .child-asin-dialog.theme-glass th {
+    background: rgba(255, 255, 255, 0.2) !important;
+    color: #333 !important;
+    text-shadow: 0 1px 1px rgba(255, 255, 255, 0.8);
+    border-bottom-color: rgba(0, 0, 0, 0.2) !important;
+  }
+  
+  .child-asin-dialog.theme-glass td {
+    color: #333 !important;
+    text-shadow: 0 1px 1px rgba(255, 255, 255, 0.5);
+    border-bottom-color: rgba(0, 0, 0, 0.1) !important;
+  }
+  
+  .child-asin-dialog.theme-glass tbody tr:nth-child(even) {
+    background: rgba(255, 255, 255, 0.08) !important;
+  }
+  
+  .child-asin-dialog.theme-glass tbody tr:nth-child(odd) {
+    background: rgba(255, 255, 255, 0.04) !important;
+  }
+  
+  .child-asin-dialog.theme-glass button {
+    background: rgba(255, 255, 255, 0.1) !important;
+    color: white !important;
+    border-color: rgba(255, 255, 255, 0.2) !important;
+    backdrop-filter: blur(10px);
+  }
+  
+  /* Neonテーマ */
+  .child-asin-dialog.theme-neon {
+    background: rgba(0, 20, 40, 0.9) !important;
+    border: 1px solid #00ffff !important;
+    box-shadow: 0 0 10px rgba(0, 255, 255, 0.5), inset 0 0 10px rgba(0, 255, 255, 0.1) !important;
+  }
+  
+  .child-asin-dialog.theme-neon h3 {
+    color: #00ffff !important;
+    text-shadow: 0 0 5px rgba(0, 255, 255, 0.8);
+    border-bottom-color: #00ffff !important;
+  }
+  
+  .child-asin-dialog.theme-neon table {
+    background: rgba(0, 30, 60, 0.5) !important;
+    border-radius: 8px !important;
+    border: 1px solid rgba(0, 255, 255, 0.3) !important;
+  }
+  
+  .child-asin-dialog.theme-neon th {
+    background: rgba(0, 40, 80, 0.8) !important;
+    color: #00ffff !important;
+    border-bottom-color: #00ffff !important;
+  }
+  
+  .child-asin-dialog.theme-neon td {
+    color: #00ffff !important;
+    border-bottom-color: rgba(0, 255, 255, 0.3) !important;
+  }
+  
+  .child-asin-dialog.theme-neon tbody tr:nth-child(even) {
+    background: rgba(0, 60, 120, 0.3) !important;
+  }
+  
+  .child-asin-dialog.theme-neon tbody tr:nth-child(odd) {
+    background: rgba(0, 40, 80, 0.2) !important;
+  }
+  
+  .child-asin-dialog.theme-neon button {
+    background: rgba(0, 255, 255, 0.1) !important;
+    color: #00ffff !important;
+    border-color: #00ffff !important;
+  }
+  
+  /* Colorfulテーマ */
+  .child-asin-dialog.theme-colorful {
+    background: linear-gradient(135deg, #ff6b6b, #4ecdc4) !important;
+    border: 2px solid rgba(255, 255, 255, 0.3) !important;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2) !important;
+  }
+  
+  .child-asin-dialog.theme-colorful h3 {
+    color: white !important;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+    border-bottom-color: rgba(255, 255, 255, 0.3) !important;
+  }
+  
+  .child-asin-dialog.theme-colorful table {
+    background: rgba(255, 255, 255, 0.1) !important;
+    border-radius: 8px !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  }
+  
+  .child-asin-dialog.theme-colorful th {
+    background: rgba(255, 255, 255, 0.2) !important;
+    color: white !important;
+    border-bottom-color: rgba(255, 255, 255, 0.3) !important;
+  }
+  
+  .child-asin-dialog.theme-colorful td {
+    color: white !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+    border-bottom-color: rgba(255, 255, 255, 0.2) !important;
+  }
+  
+  .child-asin-dialog.theme-colorful tbody tr:nth-child(even) {
+    background: rgba(255, 255, 255, 0.05) !important;
+  }
+  
+  .child-asin-dialog.theme-colorful tbody tr:nth-child(odd) {
+    background: rgba(255, 255, 255, 0.02) !important;
+  }
+  
+  .child-asin-dialog.theme-colorful button {
+    background: rgba(255, 255, 255, 0.2) !important;
+    color: white !important;
+    border-color: rgba(255, 255, 255, 0.4) !important;
+  }
+  
+  /* Materialテーマ */
+  .child-asin-dialog.theme-material {
+    background: #ffffff !important;
+    border: none !important;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.12), 0 8px 16px rgba(0, 0, 0, 0.08) !important;
+  }
+  
+  .child-asin-dialog.theme-material h3 {
+    color: #2196F3 !important;
+    border-bottom-color: #e3f2fd !important;
+  }
+  
+  .child-asin-dialog.theme-material table {
+    background: white !important;
+    border-radius: 4px !important;
+    border: 1px solid #e3f2fd !important;
+  }
+  
+  .child-asin-dialog.theme-material th {
+    background: #e3f2fd !important;
+    color: #1976d2 !important;
+    border-bottom-color: #bbdefb !important;
+  }
+  
+  .child-asin-dialog.theme-material td {
+    color: #333 !important;
+    border-bottom-color: #f5f5f5 !important;
+  }
+  
+  .child-asin-dialog.theme-material tbody tr:nth-child(even) {
+    background: #fafafa !important;
+  }
+  
+  .child-asin-dialog.theme-material tbody tr:nth-child(odd) {
+    background: white !important;
+  }
+  
+  .child-asin-dialog.theme-material button {
+    background: #2196F3 !important;
+    color: white !important;
+    border: none !important;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2) !important;
+  }
+  
+  /* Oceanテーマ */
+  .child-asin-dialog.theme-ocean {
+    background: linear-gradient(135deg, rgba(64, 224, 255, 0.1), rgba(70, 130, 180, 0.1)) !important;
+    border: 1px solid rgba(70, 130, 180, 0.3) !important;
+    box-shadow: 0 4px 20px rgba(70, 130, 180, 0.15) !important;
+    backdrop-filter: blur(10px) !important;
+  }
+  
+  .child-asin-dialog.theme-ocean h3 {
+    color: #40E0FF !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+    border-bottom-color: rgba(70, 130, 180, 0.3) !important;
+  }
+  
+  .child-asin-dialog.theme-ocean table {
+    background: rgba(255, 255, 255, 0.1) !important;
+    border-radius: 8px !important;
+    border: 1px solid rgba(70, 130, 180, 0.2) !important;
+  }
+  
+  .child-asin-dialog.theme-ocean th {
+    background: rgba(70, 130, 180, 0.2) !important;
+    color: #2E86AB !important;
+    border-bottom-color: rgba(70, 130, 180, 0.3) !important;
+  }
+  
+  .child-asin-dialog.theme-ocean td {
+    color: #2E86AB !important;
+    border-bottom-color: rgba(70, 130, 180, 0.1) !important;
+  }
+  
+  .child-asin-dialog.theme-ocean tbody tr:nth-child(even) {
+    background: rgba(70, 130, 180, 0.05) !important;
+  }
+  
+  .child-asin-dialog.theme-ocean tbody tr:nth-child(odd) {
+    background: rgba(70, 130, 180, 0.02) !important;
+  }
+  
+  .child-asin-dialog.theme-ocean button {
+    background: linear-gradient(135deg, #40E0FF, #4682B4) !important;
+    color: white !important;
+    border-color: rgba(255, 255, 255, 0.3) !important;
+  }
+  
+  /* Natureテーマ */
+  .child-asin-dialog.theme-nature {
+    background: linear-gradient(135deg, rgba(76, 175, 80, 0.1), rgba(139, 195, 74, 0.1)) !important;
+    border: 1px solid rgba(76, 175, 80, 0.3) !important;
+    box-shadow: 0 4px 16px rgba(76, 175, 80, 0.15) !important;
+    backdrop-filter: blur(8px) !important;
+  }
+  
+  .child-asin-dialog.theme-nature h3 {
+    color: #4CAF50 !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+    border-bottom-color: rgba(76, 175, 80, 0.3) !important;
+  }
+  
+  .child-asin-dialog.theme-nature table {
+    background: rgba(255, 255, 255, 0.1) !important;
+    border-radius: 8px !important;
+    border: 1px solid rgba(76, 175, 80, 0.2) !important;
+  }
+  
+  .child-asin-dialog.theme-nature th {
+    background: rgba(76, 175, 80, 0.2) !important;
+    color: #2E7D32 !important;
+    border-bottom-color: rgba(76, 175, 80, 0.3) !important;
+  }
+  
+  .child-asin-dialog.theme-nature td {
+    color: #2E7D32 !important;
+    border-bottom-color: rgba(76, 175, 80, 0.1) !important;
+  }
+  
+  .child-asin-dialog.theme-nature tbody tr:nth-child(even) {
+    background: rgba(76, 175, 80, 0.05) !important;
+  }
+  
+  .child-asin-dialog.theme-nature tbody tr:nth-child(odd) {
+    background: rgba(76, 175, 80, 0.02) !important;
+  }
+  
+  .child-asin-dialog.theme-nature button {
+    background: linear-gradient(135deg, #4CAF50, #8BC34A) !important;
+    color: white !important;
+    border-color: rgba(255, 255, 255, 0.3) !important;
+  }
+  
+  /* Retroテーマ */
+  .child-asin-dialog.theme-retro {
+    background: linear-gradient(135deg, #FFA726, #FF7043) !important;
+    border: 2px solid #D84315 !important;
+    box-shadow: 
+      0 4px 8px rgba(0, 0, 0, 0.2),
+      inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
+  }
+  
+  .child-asin-dialog.theme-retro h3 {
+    color: #BF360C !important;
+    font-family: 'Arial Black', Arial, sans-serif !important;
+    text-shadow: 0 1px 1px rgba(255, 255, 255, 0.5);
+    border-bottom-color: #D84315 !important;
+  }
+  
+  .child-asin-dialog.theme-retro table {
+    background: rgba(255, 255, 255, 0.1) !important;
+    border-radius: 6px !important;
+    border: 1px solid #D84315 !important;
+  }
+  
+  .child-asin-dialog.theme-retro th {
+    background: rgba(255, 255, 255, 0.2) !important;
+    color: #3E2723 !important;
+    font-weight: 700 !important;
+    text-shadow: 0 1px 1px rgba(255, 255, 255, 0.5);
+    border-bottom-color: #D84315 !important;
+  }
+  
+  .child-asin-dialog.theme-retro td {
+    color: #3E2723 !important;
+    text-shadow: 0 1px 1px rgba(255, 255, 255, 0.3);
+    border-bottom-color: rgba(216, 67, 21, 0.3) !important;
+  }
+  
+  .child-asin-dialog.theme-retro tbody tr:nth-child(even) {
+    background: rgba(255, 255, 255, 0.08) !important;
+  }
+  
+  .child-asin-dialog.theme-retro tbody tr:nth-child(odd) {
+    background: rgba(255, 255, 255, 0.04) !important;
+  }
+  
+  .child-asin-dialog.theme-retro button {
+    background: linear-gradient(135deg, #FFB74D, #FF8A65) !important;
+    color: #3E2723 !important;
+    border: 1px solid #BF360C !important;
+    box-shadow: 
+      0 2px 4px rgba(0, 0, 0, 0.2),
+      inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;
+  }
+  
+  /* Sakuraテーマ（桜） */
+  .child-asin-dialog.theme-sakura {
+    background: linear-gradient(135deg, rgba(255, 228, 225, 0.95), rgba(255, 240, 245, 0.95)) !important;
+    border: 1px solid rgba(255, 192, 203, 0.5) !important;
+    box-shadow: 
+      0 4px 20px rgba(255, 192, 203, 0.3),
+      0 1px 0 rgba(255, 255, 255, 0.8) inset !important;
+    backdrop-filter: blur(15px) !important;
+    border-radius: 16px !important;
+  }
+  
+  .child-asin-dialog.theme-sakura h3 {
+    color: #8B4B6B !important;
+    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8) !important;
+    border-bottom-color: rgba(255, 192, 203, 0.4) !important;
+  }
+  
+  .child-asin-dialog.theme-sakura table {
+    background: rgba(255, 255, 255, 0.6) !important;
+    border-radius: 12px !important;
+    border: 1px solid rgba(255, 192, 203, 0.3) !important;
+  }
+  
+  .child-asin-dialog.theme-sakura th {
+    background: rgba(255, 192, 203, 0.3) !important;
+    color: #8B4B6B !important;
+    border-bottom-color: rgba(255, 192, 203, 0.4) !important;
+    text-shadow: 0 1px 1px rgba(255, 255, 255, 0.8) !important;
+  }
+  
+  .child-asin-dialog.theme-sakura td {
+    color: #8B4B6B !important;
+    border-bottom-color: rgba(255, 192, 203, 0.2) !important;
+    text-shadow: 0 1px 1px rgba(255, 255, 255, 0.6) !important;
+  }
+  
+  .child-asin-dialog.theme-sakura tbody tr:nth-child(even) {
+    background: rgba(255, 240, 245, 0.5) !important;
+  }
+  
+  .child-asin-dialog.theme-sakura tbody tr:nth-child(odd) {
+    background: rgba(255, 255, 255, 0.3) !important;
+  }
+  
+  .child-asin-dialog.theme-sakura button {
+    background: linear-gradient(135deg, rgba(255, 192, 203, 0.8), rgba(255, 182, 193, 0.8)) !important;
+    color: #8B4B6B !important;
+    border: 1px solid rgba(255, 192, 203, 0.6) !important;
+    text-shadow: 0 1px 1px rgba(255, 255, 255, 0.6) !important;
+    box-shadow: 0 2px 8px rgba(255, 192, 203, 0.3) !important;
+  }
+  
+  /* Rose Goldテーマ（ローズゴールド） */
+  .child-asin-dialog.theme-rosegold {
+    background: linear-gradient(135deg, rgba(232, 180, 184, 0.9), rgba(212, 165, 116, 0.9)) !important;
+    border: 1px solid rgba(212, 165, 116, 0.6) !important;
+    box-shadow: 
+      0 4px 16px rgba(212, 165, 116, 0.4),
+      0 1px 0 rgba(255, 255, 255, 0.5) inset,
+      0 0 20px rgba(232, 180, 184, 0.2) !important;
+    backdrop-filter: blur(12px) !important;
+    border-radius: 14px !important;
+  }
+  
+  .child-asin-dialog.theme-rosegold h3 {
+    color: #8B4B6B !important;
+    text-shadow: 
+      0 1px 2px rgba(255, 255, 255, 0.7),
+      0 0 8px rgba(232, 180, 184, 0.5) !important;
+    border-bottom-color: rgba(212, 165, 116, 0.4) !important;
+  }
+  
+  .child-asin-dialog.theme-rosegold table {
+    background: rgba(255, 255, 255, 0.4) !important;
+    border-radius: 10px !important;
+    border: 1px solid rgba(212, 165, 116, 0.4) !important;
+  }
+  
+  .child-asin-dialog.theme-rosegold th {
+    background: rgba(212, 165, 116, 0.4) !important;
+    color: #8B4B6B !important;
+    border-bottom-color: rgba(212, 165, 116, 0.5) !important;
+    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.7) !important;
+  }
+  
+  .child-asin-dialog.theme-rosegold td {
+    color: #8B4B6B !important;
+    border-bottom-color: rgba(212, 165, 116, 0.2) !important;
+    text-shadow: 0 1px 1px rgba(255, 255, 255, 0.5) !important;
+  }
+  
+  .child-asin-dialog.theme-rosegold tbody tr:nth-child(even) {
+    background: rgba(244, 194, 161, 0.3) !important;
+  }
+  
+  .child-asin-dialog.theme-rosegold tbody tr:nth-child(odd) {
+    background: rgba(255, 255, 255, 0.2) !important;
+  }
+  
+  .child-asin-dialog.theme-rosegold button {
+    background: linear-gradient(135deg, rgba(212, 165, 116, 0.9), rgba(244, 194, 161, 0.8)) !important;
+    color: #8B4B6B !important;
+    border: 1px solid rgba(212, 165, 116, 0.7) !important;
+    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.6) !important;
+    box-shadow: 
+      0 3px 10px rgba(212, 165, 116, 0.4),
+      0 1px 0 rgba(255, 255, 255, 0.4) inset !important;
+  }
+  
+  /* ========================================
+     子ASINダイアログの特定要素テーマスタイル
+     ======================================== */
+  
+  /* 閉じるボタン（×）のスタイル */
+  .child-asin-dialog .close-btn {
+    background: none !important;
+    border: none !important;
+    font-size: 20px !important;
+    cursor: pointer !important;
+    padding: 0 5px !important;
+    transition: all 0.2s ease !important;
+  }
+  
+  .child-asin-dialog.theme-classic .close-btn {
+    color: #666 !important;
+  }
+  
+  .child-asin-dialog.theme-classic .close-btn:hover {
+    color: #333 !important;
+    background: rgba(0, 0, 0, 0.05) !important;
+  }
+  
+  .child-asin-dialog.theme-modern .close-btn {
+    color: rgba(255, 255, 255, 0.8) !important;
+  }
+  
+  .child-asin-dialog.theme-modern .close-btn:hover {
+    color: white !important;
+    background: rgba(255, 255, 255, 0.1) !important;
+  }
+  
+  .child-asin-dialog.theme-dark .close-btn {
+    color: #e0e0e0 !important;
+  }
+  
+  .child-asin-dialog.theme-dark .close-btn:hover {
+    color: #ffffff !important;
+    background: rgba(255, 255, 255, 0.1) !important;
+  }
+  
+  .child-asin-dialog.theme-glass .close-btn {
+    color: #666 !important;
+    text-shadow: 0 1px 1px rgba(255, 255, 255, 0.8);
+  }
+  .child-asin-dialog.theme-glass .close-btn:hover {
+    color: #333 !important;
+    background: rgba(255, 255, 255, 0.15) !important;
+    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.9);
+  }
+  
+  .child-asin-dialog.theme-neon .close-btn {
+    color: #00ffff !important;
+  }
+  
+  .child-asin-dialog.theme-neon .close-btn:hover {
+    color: #00ffff !important;
+    background: rgba(0, 255, 255, 0.1) !important;
+    text-shadow: 0 0 10px rgba(0, 255, 255, 0.8);
+  }
+  
+  .child-asin-dialog.theme-colorful .close-btn {
+    color: rgba(255, 255, 255, 0.8) !important;
+  }
+  
+  .child-asin-dialog.theme-colorful .close-btn:hover {
+    color: white !important;
+    background: rgba(255, 255, 255, 0.1) !important;
+  }
+  
+  /* テーブル内のコピーボタンのスタイル */
+  .child-asin-dialog .copy-btn {
+    padding: 4px 8px !important;
+    border-radius: 4px !important;
+    font-size: 12px !important;
+    cursor: pointer !important;
+    transition: all 0.2s ease !important;
+  }
+  
+  .child-asin-dialog.theme-classic .copy-btn {
+    background: #f8f9fa !important;
+    color: #333 !important;
+    border: 1px solid #dee2e6 !important;
+  }
+  
+  .child-asin-dialog.theme-classic .copy-btn:hover {
+    background: #e2e6ea !important;
+    transform: translateY(-1px);
+  }
+  
+  .child-asin-dialog.theme-modern .copy-btn {
+    background: rgba(255, 255, 255, 0.15) !important;
+    color: white !important;
+    border: 1px solid rgba(255, 255, 255, 0.25) !important;
+  }
+  
+  .child-asin-dialog.theme-modern .copy-btn:hover {
+    background: rgba(255, 255, 255, 0.25) !important;
+    transform: translateY(-1px);
+  }
+  
+  .child-asin-dialog.theme-dark .copy-btn {
+    background: #404040 !important;
+    color: #e0e0e0 !important;
+    border: 1px solid #555 !important;
+  }
+  
+  .child-asin-dialog.theme-dark .copy-btn:hover {
+    background: #555 !important;
+    transform: translateY(-1px);
+  }
+  
+  .child-asin-dialog.theme-dark .action-btn.primary {
+    background: #4CAF50 !important;
+    color: white !important;
+    border: 1px solid #45a049 !important;
+  }
+  
+  .child-asin-dialog.theme-glass .copy-btn {
+    background: rgba(255, 255, 255, 0.2) !important;
+    color: #333 !important;
+    border: 1px solid rgba(0, 0, 0, 0.2) !important;
+    backdrop-filter: blur(5px);
+    text-shadow: 0 1px 1px rgba(255, 255, 255, 0.5);
+  }
+  
+  .child-asin-dialog.theme-glass .copy-btn:hover {
+    background: rgba(255, 255, 255, 0.3) !important;
+    transform: translateY(-1px);
+    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8);
+  }
+  
+  .child-asin-dialog.theme-neon .copy-btn {
+    background: rgba(0, 255, 255, 0.1) !important;
+    color: #00ffff !important;
+    border: 1px solid #00ffff !important;
+  }
+  
+  .child-asin-dialog.theme-neon .copy-btn:hover {
+    background: rgba(0, 255, 255, 0.2) !important;
+    box-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
+  }
+  
+  .child-asin-dialog.theme-colorful .copy-btn {
+    background: rgba(255, 255, 255, 0.15) !important;
+    color: white !important;
+    border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  }
+  
+  .child-asin-dialog.theme-colorful .copy-btn:hover {
+    background: rgba(255, 255, 255, 0.25) !important;
+    transform: translateY(-1px);
+  }
+  
+  /* 大きなアクションボタンのスタイル */
+  .child-asin-dialog .action-btn {
+    padding: 8px 16px !important;
+    border-radius: 4px !important;
+    font-weight: 500 !important;
+    cursor: pointer !important;
+    transition: all 0.2s ease !important;
+    font-size: 14px !important;
+  }
+  
+  /* ========================================
+     テーブル行の確実なスタイル適用
+     ======================================== */
+  
+  /* Classic テーマのテーブル行 */
+  #asin-variation-dialog.theme-classic tbody tr {
+    background: white !important;
+  }
+  
+  #asin-variation-dialog.theme-classic tbody tr:nth-child(even) {
+    background: #f9f9f9 !important;
+  }
+  
+  #asin-variation-dialog.theme-classic tbody tr td {
+    color: #333 !important;
+  }
+  
+  /* Modern テーマのテーブル行 */
+  #asin-variation-dialog.theme-modern tbody tr {
+    background: rgba(255, 255, 255, 0.02) !important;
+  }
+  
+  #asin-variation-dialog.theme-modern tbody tr:nth-child(even) {
+    background: rgba(255, 255, 255, 0.05) !important;
+  }
+  
+  #asin-variation-dialog.theme-modern tbody tr td {
+    color: white !important;
+  }
+  
+  /* Dark テーマのテーブル行 */
+  #asin-variation-dialog.theme-dark tbody tr {
+    background: rgba(40, 40, 40, 0.3) !important;
+  }
+  
+  #asin-variation-dialog.theme-dark tbody tr:nth-child(even) {
+    background: rgba(50, 50, 50, 0.5) !important;
+  }
+  
+  #asin-variation-dialog.theme-dark tbody tr td {
+    color: #e0e0e0 !important;
+  }
+  
+  /* Glass テーマのテーブル行 */
+  #asin-variation-dialog.theme-glass tbody tr {
+    background: rgba(255, 255, 255, 0.04) !important;
+  }
+  
+  #asin-variation-dialog.theme-glass tbody tr:nth-child(even) {
+    background: rgba(255, 255, 255, 0.08) !important;
+  }
+  
+  #asin-variation-dialog.theme-glass tbody tr td {
+    color: #333 !important;
+    text-shadow: 0 1px 1px rgba(255, 255, 255, 0.5);
+  }
+  
+  /* Neon テーマのテーブル行 */
+  #asin-variation-dialog.theme-neon tbody tr {
+    background: rgba(0, 40, 80, 0.2) !important;
+  }
+  
+  #asin-variation-dialog.theme-neon tbody tr:nth-child(even) {
+    background: rgba(0, 60, 120, 0.3) !important;
+  }
+  
+  #asin-variation-dialog.theme-neon tbody tr td {
+    color: #00ffff !important;
+  }
+  
+  /* Colorful テーマのテーブル行 */
+  #asin-variation-dialog.theme-colorful tbody tr {
+    background: rgba(255, 255, 255, 0.02) !important;
+  }
+  
+  #asin-variation-dialog.theme-colorful tbody tr:nth-child(even) {
+    background: rgba(255, 255, 255, 0.05) !important;
+  }
+  
+  #asin-variation-dialog.theme-colorful tbody tr td {
+    color: white !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+  }
+  
+  .child-asin-dialog.theme-classic .action-btn.primary {
+    background: #4CAF50 !important;
+    color: white !important;
+    border: 1px solid #45a049 !important;
+  }
+  
+  .child-asin-dialog.theme-classic .action-btn.primary:hover {
+    background: #45a049 !important;
+    transform: translateY(-1px);
+  }
+  
+  .child-asin-dialog.theme-classic .action-btn.secondary {
+    background: #f44336 !important;
+    color: white !important;
+    border: 1px solid #da190b !important;
+  }
+  
+  .child-asin-dialog.theme-classic .action-btn.secondary:hover {
+    background: #da190b !important;
+    transform: translateY(-1px);
+  }
+  
+  .child-asin-dialog.theme-modern .action-btn.primary {
+    background: rgba(76, 175, 80, 0.8) !important;
+    color: white !important;
+    border: 1px solid rgba(76, 175, 80, 0.5) !important;
+  }
+  
+  .child-asin-dialog.theme-modern .action-btn.primary:hover {
+    background: rgba(76, 175, 80, 1) !important;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(76, 175, 80, 0.4);
+  }
+  
+  .child-asin-dialog.theme-modern .action-btn.secondary {
+    background: rgba(244, 67, 54, 0.8) !important;
+    color: white !important;
+    border: 1px solid rgba(244, 67, 54, 0.5) !important;
+  }
+  
+  .child-asin-dialog.theme-modern .action-btn.secondary:hover {
+    background: rgba(244, 67, 54, 1) !important;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(244, 67, 54, 0.4);
+  }
+  
+  .child-asin-dialog.theme-dark .action-btn.primary:hover {
+    background: #45a049 !important;
+  }
+  
+  .child-asin-dialog.theme-dark .action-btn.secondary {
+    background: #f44336 !important;
+    color: white !important;
+    border: 1px solid #da190b !important;
+  }
+  
+  .child-asin-dialog.theme-dark .action-btn.secondary:hover {
+    background: #da190b !important;
+  }
+  
+  .child-asin-dialog.theme-glass .action-btn.primary {
+    background: rgba(76, 175, 80, 0.8) !important;
+    color: white !important;
+    border: 1px solid rgba(76, 175, 80, 0.6) !important;
+    backdrop-filter: blur(10px);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  }
+  
+  .child-asin-dialog.theme-glass .action-btn.primary:hover {
+    background: rgba(76, 175, 80, 0.9) !important;
+    transform: translateY(-1px);
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+  }
+  
+  .child-asin-dialog.theme-glass .action-btn.secondary {
+    background: rgba(244, 67, 54, 0.8) !important;
+    color: white !important;
+    border: 1px solid rgba(244, 67, 54, 0.6) !important;
+    backdrop-filter: blur(10px);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  }
+  
+  .child-asin-dialog.theme-glass .action-btn.secondary:hover {
+    background: rgba(244, 67, 54, 0.9) !important;
+    transform: translateY(-1px);
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+  }
+  
+  .child-asin-dialog.theme-neon .action-btn.primary {
+    background: rgba(0, 255, 0, 0.2) !important;
+    color: #00ff00 !important;
+    border: 1px solid #00ff00 !important;
+  }
+  
+  .child-asin-dialog.theme-neon .action-btn.primary:hover {
+    background: rgba(0, 255, 0, 0.3) !important;
+    box-shadow: 0 0 15px rgba(0, 255, 0, 0.5);
+    text-shadow: 0 0 10px rgba(0, 255, 0, 0.8);
+  }
+  
+  .child-asin-dialog.theme-neon .action-btn.secondary {
+    background: rgba(255, 0, 100, 0.2) !important;
+    color: #ff0064 !important;
+    border: 1px solid #ff0064 !important;
+  }
+  
+  .child-asin-dialog.theme-neon .action-btn.secondary:hover {
+    background: rgba(255, 0, 100, 0.3) !important;
+    box-shadow: 0 0 15px rgba(255, 0, 100, 0.5);
+    text-shadow: 0 0 10px rgba(255, 0, 100, 0.8);
+  }
+  
+  .child-asin-dialog.theme-colorful .action-btn.primary {
+    background: rgba(76, 175, 80, 0.8) !important;
+    color: white !important;
+    border: 1px solid rgba(76, 175, 80, 0.6) !important;
+  }
+  
+  .child-asin-dialog.theme-colorful .action-btn.primary:hover {
+    background: rgba(76, 175, 80, 1) !important;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(76, 175, 80, 0.4);
+  }
+  
+  .child-asin-dialog.theme-colorful .action-btn.secondary {
+    background: rgba(244, 67, 54, 0.8) !important;
+    color: white !important;
+    border: 1px solid rgba(244, 67, 54, 0.6) !important;
+  }
+  
+  .child-asin-dialog.theme-colorful .action-btn.secondary:hover {
+    background: rgba(244, 67, 54, 1) !important;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(244, 67, 54, 0.4);
+  }
+  
+  /* ========================================
+     ASINボタンパネルテーマスタイル（完全版）
+     ======================================== */
+  
+  /* Classicテーマ（JavaScriptカスタマイゼ用ベース） */
+  #asin-button-panel.theme-classic {
+    background: rgba(255, 255, 255, 0.98) !important;
+    border: 1px solid rgba(0, 0, 0, 0.1) !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08) !important;
+    border-radius: 8px !important;
+    backdrop-filter: blur(8px) !important;
+  }
+  
+  /* Classicテーマのボタン：JavaScriptからのスタイル設定を優先 */
+  #asin-button-panel.theme-classic .asin-button {
+    /* 基本スタイルはJavaScriptから設定されるため、デフォルト値のみ定義 */
+    border: 1px solid #dee2e6;
+    border-radius: 6px;
+    transition: all 0.2s ease !important;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  #asin-button-panel.theme-classic .asin-button:hover {
+    /* ホバー時は少し明るくする（JavaScriptからの色をベースに） */
+    opacity: 0.9 !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1) !important;
+  }
+  
+  #asin-button-panel.theme-classic .button-icon,
+  #asin-button-panel.theme-classic .button-text {
+    /* アイコンとテキストの色はJavaScriptから設定する */
+  }
+  
+  /* Modernテーマ */
+  #asin-button-panel.theme-modern {
+    background: linear-gradient(135deg, #667eea, #764ba2) !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3) !important;
+    border-radius: 12px !important;
+    backdrop-filter: blur(10px) !important;
+  }
+  
+  #asin-button-panel.theme-modern .asin-button {
+    background: rgba(255, 255, 255, 0.15) !important;
+    color: white !important;
+    border: 1px solid rgba(255, 255, 255, 0.25) !important;
+    border-radius: 8px !important;
+    backdrop-filter: blur(5px) !important;
+    transition: all 0.3s ease !important;
+  }
+  
+  #asin-button-panel.theme-modern .asin-button:hover {
+    background: rgba(255, 255, 255, 0.25) !important;
+    transform: translateY(-2px) scale(1.02) !important;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2) !important;
+    border-color: rgba(255, 255, 255, 0.4) !important;
+  }
+  
+  #asin-button-panel.theme-modern .button-icon {
+    color: rgba(255, 255, 255, 0.9) !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2) !important;
+  }
+  
+  #asin-button-panel.theme-modern .button-text {
+    color: white !important;
+    font-weight: 600 !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2) !important;
+  }
+  
+  /* Darkテーマ（ダークモード） */
+  #asin-button-panel.theme-dark {
+    background: rgba(30, 30, 30, 0.95) !important;
+    border: 1px solid #444 !important;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3) !important;
+    border-radius: 8px !important;
+    backdrop-filter: blur(10px) !important;
+  }
+  
+  #asin-button-panel.theme-dark .asin-button {
+    background: #404040 !important;
+    color: #e0e0e0 !important;
+    border: 1px solid #555 !important;
+    border-radius: 6px !important;
+    transition: all 0.2s ease !important;
+  }
+  
+  #asin-button-panel.theme-dark .asin-button:hover {
+    background: #505050 !important;
+    color: #ffffff !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4) !important;
+    border-color: #666 !important;
+  }
+  
+  #asin-button-panel.theme-dark .button-icon {
+    color: #b0b0b0 !important;
+  }
+  
+  #asin-button-panel.theme-dark .button-text {
+    color: #e0e0e0 !important;
+    font-weight: 500 !important;
+  }
+  
+  /* Glassテーマ */
+  #asin-button-panel.theme-glass {
+    background: rgba(255, 255, 255, 0.15) !important;
+    backdrop-filter: blur(20px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.3) !important;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1) !important;
+    border-radius: 12px !important;
+  }
+  
+  #asin-button-panel.theme-glass .asin-button {
+    background: rgba(255, 255, 255, 0.2) !important;
+    color: #333 !important;
+    border: 1px solid rgba(255, 255, 255, 0.3) !important;
+    border-radius: 8px !important;
+    backdrop-filter: blur(10px) !important;
+    transition: all 0.25s ease !important;
+  }
+  
+  #asin-button-panel.theme-glass .asin-button:hover {
+    background: rgba(255, 255, 255, 0.3) !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1) !important;
+    border-color: rgba(255, 255, 255, 0.5) !important;
+  }
+  
+  #asin-button-panel.theme-glass .button-icon {
+    color: #495057 !important;
+    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8) !important;
+  }
+  
+  #asin-button-panel.theme-glass .button-text {
+    color: #333 !important;
+    font-weight: 500 !important;
+    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8) !important;
+  }
+  
+  /* Neonテーマ */
+  #asin-button-panel.theme-neon {
+    background: rgba(0, 20, 40, 0.9) !important;
+    border: 1px solid #00ffff !important;
+    box-shadow: 
+      0 0 10px rgba(0, 255, 255, 0.5),
+      inset 0 0 10px rgba(0, 255, 255, 0.1),
+      0 4px 20px rgba(0, 0, 0, 0.3) !important;
+    border-radius: 8px !important;
+  }
+  
+  #asin-button-panel.theme-neon .asin-button {
+    background: rgba(0, 255, 255, 0.1) !important;
+    color: #00ffff !important;
+    border: 1px solid #00ffff !important;
+    border-radius: 6px !important;
+    transition: all 0.3s ease !important;
+  }
+  
+  #asin-button-panel.theme-neon .asin-button:hover {
+    background: rgba(0, 255, 255, 0.2) !important;
+    box-shadow: 
+      0 0 15px rgba(0, 255, 255, 0.6),
+      inset 0 0 5px rgba(0, 255, 255, 0.2) !important;
+    transform: translateY(-1px) !important;
+  }
+  
+  #asin-button-panel.theme-neon .button-icon {
+    color: #00ffff !important;
+    text-shadow: 0 0 5px rgba(0, 255, 255, 0.8) !important;
+    filter: drop-shadow(0 0 3px rgba(0, 255, 255, 0.6)) !important;
+  }
+  
+  #asin-button-panel.theme-neon .button-text {
+    color: #00ffff !important;
+    font-weight: 600 !important;
+    text-shadow: 0 0 8px rgba(0, 255, 255, 0.8) !important;
+    letter-spacing: 0.5px !important;
+  }
+  
+  /* Colorfulテーマ */
+  #asin-button-panel.theme-colorful {
+    background: linear-gradient(135deg, #ff6b6b, #4ecdc4) !important;
+    border: 2px solid rgba(255, 255, 255, 0.3) !important;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2) !important;
+    border-radius: 12px !important;
+  }
+  
+  #asin-button-panel.theme-colorful .asin-button {
+    background: rgba(255, 255, 255, 0.2) !important;
+    color: white !important;
+    border: 1px solid rgba(255, 255, 255, 0.4) !important;
+    border-radius: 8px !important;
+    transition: all 0.3s ease !important;
+  }
+  
+  #asin-button-panel.theme-colorful .asin-button:hover {
+    background: rgba(255, 255, 255, 0.3) !important;
+    transform: translateY(-2px) scale(1.02) !important;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3) !important;
+    border-color: rgba(255, 255, 255, 0.6) !important;
+  }
+  
+  #asin-button-panel.theme-colorful .button-icon {
+    color: rgba(255, 255, 255, 0.95) !important;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3) !important;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.2)) !important;
+  }
+  
+  #asin-button-panel.theme-colorful .button-text {
+    color: white !important;
+    font-weight: 600 !important;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3) !important;
+  }
+  
+  /* ========================================
+     新規追加テーマ
+     ======================================== */
+  
+  /* Materialテーマ（マテリアルデザイン） */
+  #asin-button-panel.theme-material {
+    background: rgba(255, 255, 255, 0.98) !important;
+    border: none !important;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.12), 0 8px 16px rgba(0, 0, 0, 0.08) !important;
+    border-radius: 8px !important;
+  }
+  
+  #asin-button-panel.theme-material .asin-button {
+    background: #2196F3 !important;
+    color: white !important;
+    border: none !important;
+    border-radius: 4px !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2) !important;
+  }
+  
+  #asin-button-panel.theme-material .asin-button:hover {
+    background: #1976D2 !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.24), 0 12px 24px rgba(0, 0, 0, 0.12) !important;
+  }
+  
+  #asin-button-panel.theme-material .button-icon {
+    color: rgba(255, 255, 255, 0.9) !important;
+  }
+  
+  #asin-button-panel.theme-material .button-text {
+    color: white !important;
+    font-weight: 500 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.5px !important;
+  }
+  
+  /* Oceanテーマ（海のイメージ） */
+  #asin-button-panel.theme-ocean {
+    background: linear-gradient(135deg, rgba(64, 224, 255, 0.1), rgba(70, 130, 180, 0.1)) !important;
+    border: 1px solid rgba(70, 130, 180, 0.3) !important;
+    box-shadow: 0 4px 20px rgba(70, 130, 180, 0.15) !important;
+    border-radius: 12px !important;
+    backdrop-filter: blur(10px) !important;
+  }
+  
+  #asin-button-panel.theme-ocean .asin-button {
+    background: linear-gradient(135deg, #40E0FF, #4682B4) !important;
+    color: white !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    border-radius: 8px !important;
+    transition: all 0.3s ease !important;
+  }
+  
+  #asin-button-panel.theme-ocean .asin-button:hover {
+    background: linear-gradient(135deg, #20B2FF, #36648B) !important;
+    transform: translateY(-1px) scale(1.02) !important;
+    box-shadow: 0 6px 20px rgba(70, 130, 180, 0.3) !important;
+  }
+  
+  #asin-button-panel.theme-ocean .button-icon {
+    color: rgba(255, 255, 255, 0.95) !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2) !important;
+  }
+  
+  #asin-button-panel.theme-ocean .button-text {
+    color: white !important;
+    font-weight: 600 !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2) !important;
+  }
+  
+  /* Natureテーマ（自然のイメージ） */
+  #asin-button-panel.theme-nature {
+    background: linear-gradient(135deg, rgba(76, 175, 80, 0.1), rgba(139, 195, 74, 0.1)) !important;
+    border: 1px solid rgba(76, 175, 80, 0.3) !important;
+    box-shadow: 0 4px 16px rgba(76, 175, 80, 0.15) !important;
+    border-radius: 12px !important;
+    backdrop-filter: blur(8px) !important;
+  }
+  
+  #asin-button-panel.theme-nature .asin-button {
+    background: linear-gradient(135deg, #4CAF50, #8BC34A) !important;
+    color: white !important;
+    border: 1px solid rgba(255, 255, 255, 0.25) !important;
+    border-radius: 8px !important;
+    transition: all 0.3s ease !important;
+  }
+  
+  #asin-button-panel.theme-nature .asin-button:hover {
+    background: linear-gradient(135deg, #45a049, #7CB342) !important;
+    transform: translateY(-1px) scale(1.02) !important;
+    box-shadow: 0 6px 18px rgba(76, 175, 80, 0.3) !important;
+  }
+  
+  #asin-button-panel.theme-nature .button-icon {
+    color: rgba(255, 255, 255, 0.95) !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2) !important;
+  }
+  
+  #asin-button-panel.theme-nature .button-text {
+    color: white !important;
+    font-weight: 600 !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2) !important;
+  }
+  
+  /* Retroテーマ（レトロ・ヴィンテージ） */
+  #asin-button-panel.theme-retro {
+    background: linear-gradient(135deg, #FFA726, #FF7043) !important;
+    border: 2px solid #D84315 !important;
+    box-shadow: 
+      0 4px 8px rgba(0, 0, 0, 0.2),
+      inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
+    border-radius: 6px !important;
+  }
+  
+  #asin-button-panel.theme-retro .asin-button {
+    background: linear-gradient(135deg, #FFB74D, #FF8A65) !important;
+    color: #3E2723 !important;
+    border: 1px solid #BF360C !important;
+    border-radius: 4px !important;
+    transition: all 0.2s ease !important;
+    box-shadow: 
+      0 2px 4px rgba(0, 0, 0, 0.2),
+      inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;
+  }
+  
+  #asin-button-panel.theme-retro .asin-button:hover {
+    background: linear-gradient(135deg, #FF9800, #FF5722) !important;
+    color: #1A0E0A !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 
+      0 4px 8px rgba(0, 0, 0, 0.3),
+      inset 0 1px 0 rgba(255, 255, 255, 0.4) !important;
+  }
+  
+  #asin-button-panel.theme-retro .button-icon {
+    color: #5D4037 !important;
+    text-shadow: 0 1px 1px rgba(255, 255, 255, 0.5) !important;
+    filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.2)) !important;
+  }
+  
+  #asin-button-panel.theme-retro .button-text {
+    color: #3E2723 !important;
+    font-weight: 700 !important;
+    text-shadow: 0 1px 1px rgba(255, 255, 255, 0.5) !important;
+    font-family: 'Arial Black', Arial, sans-serif !important;
+  }
+  
+  /* Sakuraテーマ（桜） */
+  #asin-button-panel.theme-sakura {
+    background: linear-gradient(135deg, rgba(255, 228, 225, 0.95), rgba(255, 240, 245, 0.95)) !important;
+    border: 1px solid rgba(255, 192, 203, 0.5) !important;
+    box-shadow: 
+      0 4px 20px rgba(255, 192, 203, 0.3),
+      0 1px 0 rgba(255, 255, 255, 0.8) inset !important;
+    border-radius: 16px !important;
+    backdrop-filter: blur(15px) !important;
+  }
+  
+  #asin-button-panel.theme-sakura .asin-button {
+    background: linear-gradient(135deg, rgba(255, 192, 203, 0.7), rgba(255, 182, 193, 0.8)) !important;
+    color: #8B4B6B !important;
+    border: 1px solid rgba(255, 192, 203, 0.6) !important;
+    border-radius: 12px !important;
+    transition: all 0.3s ease !important;
+    backdrop-filter: blur(8px) !important;
+  }
+  
+  #asin-button-panel.theme-sakura .asin-button:hover {
+    background: linear-gradient(135deg, rgba(255, 192, 203, 0.9), rgba(255, 182, 193, 1)) !important;
+    transform: translateY(-1px) scale(1.02) !important;
+    box-shadow: 0 6px 20px rgba(255, 192, 203, 0.4) !important;
+    border-color: rgba(255, 192, 203, 0.8) !important;
+  }
+  
+  #asin-button-panel.theme-sakura .button-icon {
+    color: #8B4B6B !important;
+    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8) !important;
+    filter: drop-shadow(0 1px 2px rgba(255, 192, 203, 0.3)) !important;
+  }
+  
+  #asin-button-panel.theme-sakura .button-text {
+    color: #8B4B6B !important;
+    font-weight: 600 !important;
+    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8) !important;
+  }
+  
+  /* Rose Goldテーマ（ローズゴールド） */
+  #asin-button-panel.theme-rosegold {
+    background: linear-gradient(135deg, rgba(232, 180, 184, 0.9), rgba(212, 165, 116, 0.9)) !important;
+    border: 1px solid rgba(212, 165, 116, 0.6) !important;
+    box-shadow: 
+      0 4px 16px rgba(212, 165, 116, 0.4),
+      0 1px 0 rgba(255, 255, 255, 0.5) inset,
+      0 0 20px rgba(232, 180, 184, 0.2) !important;
+    border-radius: 14px !important;
+    backdrop-filter: blur(12px) !important;
+  }
+  
+  #asin-button-panel.theme-rosegold .asin-button {
+    background: linear-gradient(135deg, rgba(212, 165, 116, 0.8), rgba(244, 194, 161, 0.9)) !important;
+    color: #8B4B6B !important;
+    border: 1px solid rgba(212, 165, 116, 0.7) !important;
+    border-radius: 10px !important;
+    transition: all 0.3s ease !important;
+    backdrop-filter: blur(8px) !important;
+  }
+  
+  #asin-button-panel.theme-rosegold .asin-button:hover {
+    background: linear-gradient(135deg, rgba(212, 165, 116, 1), rgba(244, 194, 161, 1)) !important;
+    transform: translateY(-1px) scale(1.02) !important;
+    box-shadow: 
+      0 6px 20px rgba(212, 165, 116, 0.5),
+      0 0 15px rgba(232, 180, 184, 0.4) !important;
+    border-color: rgba(212, 165, 116, 0.9) !important;
+  }
+  
+  #asin-button-panel.theme-rosegold .button-icon {
+    color: #8B4B6B !important;
+    text-shadow: 
+      0 1px 2px rgba(255, 255, 255, 0.7),
+      0 0 8px rgba(232, 180, 184, 0.5) !important;
+    filter: drop-shadow(0 1px 2px rgba(212, 165, 116, 0.3)) !important;
+  }
+  
+  #asin-button-panel.theme-rosegold .button-text {
+    color: #8B4B6B !important;
+    font-weight: 600 !important;
+    text-shadow: 
+      0 1px 2px rgba(255, 255, 255, 0.7),
+      0 0 8px rgba(232, 180, 184, 0.3) !important;
+  }
+  
+  /* Materialテーマ（マテリアルデザイン） */
+  #asin-button-panel.theme-material {
+    background: rgba(255, 255, 255, 0.98) !important;
+    border: none !important;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.12), 0 8px 16px rgba(0, 0, 0, 0.08) !important;
+    border-radius: 8px !important;
+  }
+  
+  #asin-button-panel.theme-material .asin-button {
+    background: #2196F3 !important;
+    color: white !important;
+    border: none !important;
+    border-radius: 4px !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2) !important;
+  }
+  
+  #asin-button-panel.theme-material .asin-button:hover {
+    background: #1976D2 !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.24), 0 12px 24px rgba(0, 0, 0, 0.12) !important;
+  }
+  
+  #asin-button-panel.theme-material .button-icon {
+    color: rgba(255, 255, 255, 0.9) !important;
+  }
+  
+  #asin-button-panel.theme-material .button-text {
+    color: white !important;
+    font-weight: 500 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.5px !important;
+  }
+  
+  /* Oceanテーマ（海のイメージ） */
+  #asin-button-panel.theme-ocean {
+    background: linear-gradient(135deg, rgba(64, 224, 255, 0.1), rgba(70, 130, 180, 0.1)) !important;
+    border: 1px solid rgba(70, 130, 180, 0.3) !important;
+    box-shadow: 0 4px 20px rgba(70, 130, 180, 0.15) !important;
+    border-radius: 12px !important;
+    backdrop-filter: blur(10px) !important;
+  }
+  
+  #asin-button-panel.theme-ocean .asin-button {
+    background: linear-gradient(135deg, #40E0FF, #4682B4) !important;
+    color: white !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    border-radius: 8px !important;
+    transition: all 0.3s ease !important;
+  }
+  
+  #asin-button-panel.theme-ocean .asin-button:hover {
+    background: linear-gradient(135deg, #20B2FF, #36648B) !important;
+    transform: translateY(-1px) scale(1.02) !important;
+    box-shadow: 0 6px 20px rgba(70, 130, 180, 0.3) !important;
+  }
+  
+  #asin-button-panel.theme-ocean .button-icon {
+    color: rgba(255, 255, 255, 0.95) !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2) !important;
+  }
+  
+  #asin-button-panel.theme-ocean .button-text {
+    color: white !important;
+    font-weight: 600 !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2) !important;
+  }
+  
+  /* Natureテーマ（自然のイメージ） */
+  #asin-button-panel.theme-nature {
+    background: linear-gradient(135deg, rgba(76, 175, 80, 0.1), rgba(139, 195, 74, 0.1)) !important;
+    border: 1px solid rgba(76, 175, 80, 0.3) !important;
+    box-shadow: 0 4px 16px rgba(76, 175, 80, 0.15) !important;
+    border-radius: 12px !important;
+    backdrop-filter: blur(8px) !important;
+  }
+  
+  #asin-button-panel.theme-nature .asin-button {
+    background: linear-gradient(135deg, #4CAF50, #8BC34A) !important;
+    color: white !important;
+    border: 1px solid rgba(255, 255, 255, 0.25) !important;
+    border-radius: 8px !important;
+    transition: all 0.3s ease !important;
+  }
+  
+  #asin-button-panel.theme-nature .asin-button:hover {
+    background: linear-gradient(135deg, #45a049, #7CB342) !important;
+    transform: translateY(-1px) scale(1.02) !important;
+    box-shadow: 0 6px 18px rgba(76, 175, 80, 0.3) !important;
+  }
+  
+  #asin-button-panel.theme-nature .button-icon {
+    color: rgba(255, 255, 255, 0.95) !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2) !important;
+  }
+  
+  #asin-button-panel.theme-nature .button-text {
+    color: white !important;
+    font-weight: 600 !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2) !important;
+  }
+  
+  /* Retroテーマ（レトロ・ヴィンテージ） */
+  #asin-button-panel.theme-retro {
+    background: linear-gradient(135deg, #FFA726, #FF7043) !important;
+    border: 2px solid #D84315 !important;
+    box-shadow: 
+      0 4px 8px rgba(0, 0, 0, 0.2),
+      inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
+    border-radius: 6px !important;
+  }
+  
+  #asin-button-panel.theme-retro .asin-button {
+    background: linear-gradient(135deg, #FFB74D, #FF8A65) !important;
+    color: #3E2723 !important;
+    border: 1px solid #BF360C !important;
+    border-radius: 4px !important;
+    transition: all 0.2s ease !important;
+    box-shadow: 
+      0 2px 4px rgba(0, 0, 0, 0.2),
+      inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;
+  }
+  
+  #asin-button-panel.theme-retro .asin-button:hover {
+    background: linear-gradient(135deg, #FF9800, #FF5722) !important;
+    color: #1A0E0A !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 
+      0 4px 8px rgba(0, 0, 0, 0.3),
+      inset 0 1px 0 rgba(255, 255, 255, 0.4) !important;
+  }
+  
+  #asin-button-panel.theme-retro .button-icon {
+    color: #5D4037 !important;
+    text-shadow: 0 1px 1px rgba(255, 255, 255, 0.5) !important;
+    filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.2)) !important;
+  }
+  
+  #asin-button-panel.theme-retro .button-text {
+    color: #3E2723 !important;
+    font-weight: 700 !important;
+    text-shadow: 0 1px 1px rgba(255, 255, 255, 0.5) !important;
+    font-family: 'Arial Black', Arial, sans-serif !important;
+  }
+  
+  /* ========================================
+     アニメーション効果の統一
+     ======================================== */
+  
+  /* パネル表示時のアニメーション */
+  #asin-button-panel {
+    animation-duration: 0.3s !important;
+    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1) !important;
+  }
+  
+  /* ボタンホバー時の共通エフェクト */
+  #asin-button-panel .asin-button {
+    position: relative !important;
+    overflow: hidden !important;
+  }
+  
+  /* リップル効果（テーマに関係なく適用） */
+  #asin-button-panel .asin-button::before {
+    content: '' !important;
+    position: absolute !important;
+    top: 50% !important;
+    left: 50% !important;
+    width: 0 !important;
+    height: 0 !important;
+    background: rgba(255, 255, 255, 0.3) !important;
+    border-radius: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    transition: width 0.3s ease, height 0.3s ease !important;
+    pointer-events: none !important;
+  }
+  
+  #asin-button-panel .asin-button:active::before {
+    width: 100px !important;
+    height: 100px !important;
+  }
+  
+  /* ========================================
+     レスポンシブ対応
+     ======================================== */
+  
+  @media (max-width: 768px) {
+    #asin-button-panel {
+      max-width: 280px !important;
+      padding: 10px !important;
+      gap: 6px !important;
+    }
+    
+    #asin-button-panel .asin-button {
+      padding: 6px 10px !important;
+      font-size: 12px !important;
+    }
+    
+    #asin-button-panel .button-icon {
+      font-size: 14px !important;
+    }
+  }
+  
+  /* ========================================
+     カスタマイズ優先ルール
+     ======================================== */
+  
+   /* JavaScriptからのスタイル設定を優先する */
+   #asin-button-panel .asin-button[style*="background-color"] {
+     /* JavaScriptからの背景色設定を優先 */
+   }
+   
+   #asin-button-panel .asin-button[style*="color"] {
+     /* JavaScriptからのテキスト色設定を優先 */
+   }
+   
+   #asin-button-panel .asin-button[style*="border-radius"] {
+     /* JavaScriptからの角丸設定を優先 */
+   }
+   
+   #asin-button-panel .asin-button[style*="padding"] {
+     /* JavaScriptからのパディング設定を優先 */
+   }
+   
+   #asin-button-panel .asin-button[style*="font-size"] {
+     /* JavaScriptからのフォントサイズ設定を優先 */
+   }
+   
+   /* ========================================
+      ドラッグ＆ドロップ関連スタイル
+      ======================================== */
+   
+   .button-config {
+     transition: opacity 0.3s ease;
+   }
+   
+   .button-config.dragging {
+     opacity: 0.5;
+   }
+   
+   .button-config:hover {
+     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+   }
+   
+   .button-header {
+     user-select: none;
+   }
+   
+   .button-header:hover {
+     background: rgba(255, 255, 255, 0.05);
+   }
+   
+   /* ========================================
+      子ASINダイアログのヘッダー・フッタースタイル
+      ======================================== */
+   
+   /* Classic テーマ */
+   .child-asin-dialog.theme-classic .dialog-header,
+   .child-asin-dialog.theme-classic .dialog-footer {
+     background: #ffffff !important;
+     color: #333 !important;
+   }
+   
+   /* Modern テーマ */
+   .child-asin-dialog.theme-modern .dialog-header,
+   .child-asin-dialog.theme-modern .dialog-footer {
+     background: rgba(255, 255, 255, 0.1) !important;
+     color: white !important;
+   }
+   
+   /* Dark テーマ */
+   .child-asin-dialog.theme-dark .dialog-header,
+   .child-asin-dialog.theme-dark .dialog-footer {
+     background: #2a2a2a !important;
+     color: #e0e0e0 !important;
+   }
+   
+   /* Glass テーマ */
+   .child-asin-dialog.theme-glass .dialog-header,
+   .child-asin-dialog.theme-glass .dialog-footer {
+     background: rgba(255, 255, 255, 0.15) !important;
+     backdrop-filter: blur(10px) !important;
+     color: #333 !important;
+   }
+   
+   /* Neon テーマ */
+   .child-asin-dialog.theme-neon .dialog-header,
+   .child-asin-dialog.theme-neon .dialog-footer {
+     background: rgba(0, 20, 40, 0.95) !important;
+     color: #00ffff !important;
+   }
+   
+   /* Colorful テーマ */
+   .child-asin-dialog.theme-colorful .dialog-header,
+   .child-asin-dialog.theme-colorful .dialog-footer {
+     background: rgba(255, 255, 255, 0.15) !important;
+     color: white !important;
+   }
+   
+   /* Material テーマ */
+   .child-asin-dialog.theme-material .dialog-header,
+   .child-asin-dialog.theme-material .dialog-footer {
+     background: #f5f5f5 !important;
+     color: #212121 !important;
+   }
+   
+   /* Ocean テーマ */
+   .child-asin-dialog.theme-ocean .dialog-header,
+   .child-asin-dialog.theme-ocean .dialog-footer {
+     background: linear-gradient(135deg, rgba(64, 224, 255, 0.2), rgba(70, 130, 180, 0.2)) !important;
+     color: #1a5490 !important;
+   }
+   
+   /* Nature テーマ */
+   .child-asin-dialog.theme-nature .dialog-header,
+   .child-asin-dialog.theme-nature .dialog-footer {
+     background: linear-gradient(135deg, rgba(139, 195, 74, 0.2), rgba(104, 159, 56, 0.2)) !important;
+     color: #33691e !important;
+   }
+   
+   /* Retro テーマ */
+   .child-asin-dialog.theme-retro .dialog-header,
+   .child-asin-dialog.theme-retro .dialog-footer {
+     background: rgba(255, 183, 77, 0.15) !important;
+     color: #3e2723 !important;
+   }
+   
+   /* Sakura テーマ */
+   .child-asin-dialog.theme-sakura .dialog-header,
+   .child-asin-dialog.theme-sakura .dialog-footer {
+     background: linear-gradient(135deg, rgba(255, 192, 203, 0.3), rgba(255, 182, 193, 0.3)) !important;
+     color: #880e4f !important;
+   }
+   
+   /* Rose Gold テーマ */
+   .child-asin-dialog.theme-rosegold .dialog-header,
+   .child-asin-dialog.theme-rosegold .dialog-footer {
+     background: linear-gradient(135deg, rgba(183, 110, 121, 0.2), rgba(234, 180, 185, 0.2)) !important;
+     color: #5d001e !important;
+   }
+   
+   /* ヘッダー・フッターのボーダー調整 */
+   .child-asin-dialog:not(.theme-classic) .dialog-header {
+     border-bottom-color: rgba(255, 255, 255, 0.1) !important;
+   }
+   
+   .child-asin-dialog:not(.theme-classic) .dialog-footer {
+     border-top-color: rgba(255, 255, 255, 0.1) !important;
+   }

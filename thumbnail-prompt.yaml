@@ -1,0 +1,55 @@
+title: "ACANE V2.5 Chrome Extension Thumbnail"
+size: "1280x800"
+aspect_ratio: "16:10"
+
+main_prompt: |
+  Professional Chrome extension thumbnail for "ACANE V2.5" - Amazon ASIN tool.
+  Modern, clean design with tech aesthetic. 
+  
+  Central elements:
+  - Large "ACANE V2.5" logo/text in bold, modern font
+  - Amazon-style orange/blue gradient background
+  - Floating UI panels showing colorful theme options (10 different colored buttons)
+  - Mock browser window with Amazon product page
+  - ASIN code "B07XXXXX" prominently displayed
+  - Sleek button interface with icons (🇯🇵, 🇺🇸, 📊, Y!)
+  - Chrome extension badge/icon in corner
+  
+  Visual style:
+  - Gradient background (purple-blue to orange-yellow)
+  - Glass morphism UI elements
+  - Subtle shadows and depth
+  - High contrast text for readability
+  - Professional tech product aesthetic
+  - Clean, minimal layout with good spacing
+
+color_scheme:
+  primary: ["#667eea", "#764ba2", "#ff6b6b", "#4ecdc4"]
+  accent: ["#FF9500", "#007AFF", "#34C759"]
+  background: "gradient from deep purple to warm orange"
+  text: "white and dark gray for contrast"
+
+layout:
+  - "Left side: ACANE V2.5 branding and title"
+  - "Center: Mock UI showing theme selection grid"
+  - "Right side: Browser mockup with Amazon page"
+  - "Bottom: Feature highlights (子ASIN取得, テーマ選択, etc.)"
+
+typography:
+  title_font: "Bold, modern sans-serif (Helvetica/Arial Black style)"
+  subtitle_font: "Clean, readable sans-serif"
+  emphasis: "ACANE V2.5, Amazon ASIN, Chrome Extension"
+
+effects:
+  - "Soft drop shadows"
+  - "Subtle glow effects on buttons"
+  - "Glass morphism on UI panels"
+  - "Depth with layered elements"
+  - "Professional polish and finish"
+
+mood: "Professional, innovative, user-friendly, powerful, modern"
+
+negative_prompt: |
+  Cluttered layout, poor readability, amateur design, 
+  low quality, blurry text, conflicting colors, 
+  unprofessional appearance, cartoon style
